@@ -1,4 +1,11 @@
 import datetime
+import json
 
 def log_event(event: str, data: dict) -> None:
-    print(f"[{datetime.datetime.now()}] {event}: {data}")
+    entry = {
+        "timestamp": datetime.datetime.now().isoformat(),
+        "event": event,
+        "data": data,
+        "level": "INFO"
+    }
+    print(json.dumps(entry))
